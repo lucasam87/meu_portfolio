@@ -1,6 +1,10 @@
 # Docker
 postgres_data/
 
-#python
+# Python
 __pycache__/
 *.pyc
+
+#Novo: Ignorar o ambiente virtual
+venv/
+backend/venv/
