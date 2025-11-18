@@ -1,0 +1,19 @@
+version: '3.8' # Define a versão do docker-compose
+
+services: # A lista de "caixas" (contêineres) que queremos ligar
+  
+  # 1. Nosso serviço de Banco de Dados
+  db:
+    image: postgres:15-alpine # A "imagem" (caixa pré-pronta) que queremos. Usaremos a versão 15.
+    container_name: postgres_db # Um nome fácil para identificarmos o contêiner
+    
+    environment: # Variáveis de ambiente (as senhas e usuários)
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=fullstack_db
+      
+    ports: # "Mapeamento de portas". Expõe a porta interna do contêiner para o seu PC.
+      - "5432:5432" # Formato: [Porta do PC]:[Porta do Contêiner]
+      
+    volumes: # Garante que os dados não se percam se o contêiner for desligado
+      - ./postgres_data:/var/lib/postgresql/data
